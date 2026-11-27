@@ -110,6 +110,19 @@ export interface UpdateEmployeeRequest {
   supervisorId: number | null;
 }
 
+export interface DepartmentEmployee {
+  id: number;
+  name: string;
+  email: string;
+  designation: string;
+  isActive: boolean;
+}
+
+export interface CreateDepartmentRequest {
+  name: string;
+  description: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -253,6 +266,28 @@ export class DashboardService {
       `${this.baseUrl}/api/Employee/${id}`,
       request,
       { headers, responseType: 'text' }
+    );
+  }
+
+  createDepartment(request: CreateDepartmentRequest): Observable<string> {
+    return this.http.post(
+      `${this.baseUrl}/api/Department`,
+      request,
+      { ...this.getAuthHeaders(), responseType: 'text' }
+    );
+  }
+
+  deleteDepartment(id: number): Observable<string> {
+    return this.http.delete(
+      `${this.baseUrl}/api/Department/${id}`,
+      { ...this.getAuthHeaders(), responseType: 'text' }
+    );
+  }
+
+  getDepartmentEmployees(departmentId: number): Observable<DepartmentEmployee[]> {
+    return this.http.get<DepartmentEmployee[]>(
+      `${this.baseUrl}/api/Department/${departmentId}/employees`,
+      this.getAuthHeaders()
     );
   }
 }
