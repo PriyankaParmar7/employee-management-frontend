@@ -5,6 +5,14 @@
 }
 
 .employees-page {
+  display: flex;
+  flex-direction: column;
+
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+
   padding: 28px;
   color: #27243a;
   font-family: inherit;
@@ -123,10 +131,14 @@
 
 /* Table container with internal scroll (Page won't stretch infinitely) */
 .table-container {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+
   width: 100%;
-  max-height: 520px;
   overflow-y: auto;
   overflow-x: auto;
+
   border: 1px solid #eeecf3;
   border-radius: 12px;
   background: white;

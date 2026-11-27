@@ -383,7 +383,7 @@ td {
   margin-top: 8px;
 }
 
-@media (max-width: 1150px) {
+@media (max-width: 1000px) {
   .kpi-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

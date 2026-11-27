@@ -13,12 +13,18 @@
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 1001;
-    width: 100%;
-    max-width: 520px;
-    max-height: 80vh;
+
+    width: 520px;
+    max-width: calc(100vw - 32px);
+
+    height: 540px;
+    max-height: calc(100dvh - 32px);
+
+    box-sizing: border-box;
     background: #fff;
     border-radius: 16px;
     box-shadow: 0 20px 60px rgba(39, 36, 58, 0.18);
+
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -101,10 +107,15 @@
 
 /* Tab Content */
 .tab-content {
-    flex: 1;
+    flex: 1 1 auto;
+    min-height: 0;
+
     overflow-y: auto;
+    overflow-x: hidden;
+
     padding: 8px 0;
-    min-height: 180px;
+    scrollbar-width: thin;
+    scrollbar-color: #d8d4e4 transparent;
 }
 
 /* States */

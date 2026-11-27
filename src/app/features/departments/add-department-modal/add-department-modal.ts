@@ -10,7 +10,7 @@ import {
     selector: 'app-add-department-modal',
     standalone: true,
     imports: [CommonModule, FormsModule],
-    templateUrl: './add-department-model.html',
+    templateUrl: './add-department-modal.html',
     styleUrl: './add-department-modal.css'
 })
 export class AddDepartmentModal {

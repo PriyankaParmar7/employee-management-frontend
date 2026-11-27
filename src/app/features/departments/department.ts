@@ -2,7 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DashboardService, Department as DepartmentModel } from '../dashboard/dashboard.service';
-import { AddDepartmentModal } from './add-department-modal/add-department-model';
+import { AddDepartmentModal } from './add-department-modal/add-department-modal';
 import { DepartmentDetailModal } from './department-detail-modal/department-detail-modal';
 
 @Component({
